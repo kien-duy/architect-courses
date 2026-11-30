@@ -3,7 +3,8 @@
 //
 // - Quét src/content/docs tìm link tới các site tài liệu bên dưới.
 // - Tải bản Markdown của từng trang (thêm ".md" vào URL).
-// - Chuyển thành HTML đã lọc, ghi vào public/docs-snapshot/ (KHÔNG commit).
+// - Chuyển thành HTML đã lọc, ghi vào public/docs-snapshot/ (KHÔNG commit),
+//   kèm bản Markdown gốc để so sánh thay đổi (scripts/docs-diff.py).
 // - Một trang tải lỗi không làm hỏng build: ngăn trượt sẽ hiện link gốc.
 //
 // Dùng:  node scripts/snapshot-docs.mjs            (tải lại tất cả)
@@ -226,7 +227,7 @@ async function snapshot(url) {
 	const md = await res.text();
 	// Trang có thể đã chuyển địa chỉ; link tương đối phải tính theo địa chỉ cuối.
 	const finalUrl = canonical(res.url);
-	return { title: titleOf(md, url), html: render(preprocess(md), finalUrl), finalUrl };
+	return { title: titleOf(md, url), html: render(preprocess(md), finalUrl), finalUrl, md };
 }
 
 async function main() {
@@ -257,8 +258,10 @@ async function main() {
 			continue;
 		}
 		try {
-			const { title, html, finalUrl } = await snapshot(url);
+			const { title, html, finalUrl, md } = await snapshot(url);
 			await writeFile(path.join(OUT_DIR, `${key}.html`), html);
+			// Bản Markdown gốc, để scripts/docs-diff.py so sánh giữa hai lần build.
+			await writeFile(path.join(OUT_DIR, `${key}.md`), md);
 			pages[url] = { ok: true, key, title, date: today, source: finalUrl };
 			ok++;
 			console.log(`  ✓ ${url}`);

@@ -1,0 +1,105 @@
+---
+// Thông số đề thi, đọc từ src/data/exam-info.json.
+//   view="overview": bảng thông số + bảng domain (trang giới thiệu khóa)
+//   view="mock":     bảng domain kèm số câu thi thử (trang thi thử)
+//   view="verified": dòng "kiểm tra lần cuối" kèm nguồn
+import {
+	DOMAINS,
+	EXAM,
+	OFFICIAL_GUIDE,
+	PRACTICE,
+	SOURCES,
+	UNCONFIRMED,
+	VERIFIED_AT,
+	VERIFIED_HOW,
+	formatDate,
+} from '../data/exam-info';
+
+interface Props {
+	view: 'overview' | 'mock' | 'verified';
+	/** Nội dung cột thứ ba của bảng domain ở view overview, theo số domain. */
+	coverage?: Record<number, string>;
+}
+const { view, coverage = {} } = Astro.props;
+---
+
+{
+	view === 'overview' && (
+		<>
+			<table>
+				<thead>
+					<tr><th>Thông số</th><th>Giá trị</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>Dạng câu hỏi</td><td>{EXAM.format}</td></tr>
+					<tr><td>Số câu, thời gian</td><td>{EXAM.questions} câu, {EXAM.minutes} phút (chưa xác nhận chính thức)</td></tr>
+					<tr><td>Thang điểm</td><td>{EXAM.scaleMin}–{EXAM.scaleMax}, đạt từ <strong>{EXAM.passScore}</strong></td></tr>
+					<tr><td>Trừ điểm khi sai</td><td>{EXAM.guessingPenalty ? 'Có' : 'Không. Luôn trả lời mọi câu'}</td></tr>
+					<tr><td>Tình huống</td><td>{EXAM.scenarios}</td></tr>
+				</tbody>
+			</table>
+			<table>
+				<thead>
+					<tr><th>Domain</th><th>Tỉ trọng</th><th>Trong khóa này</th></tr>
+				</thead>
+				<tbody>
+					{DOMAINS.map((d) => (
+						<tr>
+							<td>{d.n}. {d.name}</td>
+							<td><strong>{d.weight}%</strong></td>
+							<td>{coverage[d.n] ?? ''}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</>
+	)
+}
+
+{
+	view === 'mock' && (
+		<table>
+			<thead>
+				<tr><th>Domain</th><th>Tỉ trọng</th><th>Số câu</th></tr>
+			</thead>
+			<tbody>
+				{DOMAINS.map((d) => (
+					<tr>
+						<td>{d.n}. {d.name}</td>
+						<td>{d.weight}%</td>
+						<td>{PRACTICE.perDomain[d.n]}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	)
+}
+
+{
+	view === 'verified' && (
+		<aside class="ccf-verified" aria-label="Nguồn thông tin đề thi">
+			<p>
+				<strong>Thông tin đề thi kiểm tra lần cuối: {formatDate(VERIFIED_AT)}.</strong> {VERIFIED_HOW} Hãy xem lại trên{' '}
+				<a href={OFFICIAL_GUIDE.url}>{OFFICIAL_GUIDE.label}</a> trước ngày thi.
+			</p>
+			{UNCONFIRMED.length > 0 && (
+				<details>
+					<summary>Điểm chưa xác nhận và nguồn đã đối chiếu</summary>
+					<ul>
+						{UNCONFIRMED.map((u) => (
+							<li>{u}</li>
+						))}
+					</ul>
+					<p>Nguồn:</p>
+					<ul>
+						{SOURCES.map((s) => (
+							<li>
+								<a href={s.url}>{s.label}</a>
+							</li>
+						))}
+					</ul>
+				</details>
+			)}
+		</aside>
+	)
+}

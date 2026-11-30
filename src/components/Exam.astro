@@ -1,4 +1,5 @@
 ---
+import { PRACTICE, pct } from '../data/exam-info';
 // Khung của trang thi thử. Câu hỏi được dựng ở phía trình duyệt (src/scripts/course.ts)
 // vì thứ tự câu được xáo mỗi lần thi.
 interface Props {
@@ -11,13 +12,13 @@ const { count } = Astro.props;
 	<div class="ccf-exam-intro">
 		<h2 id="ccf-exam-title">Bài thi thử</h2>
 		<p class="ccf-quiz-rule">
-			{count} câu · 120 phút · đạt từ 72%. Đồng hồ chạy ngay khi bạn bấm bắt đầu. Hết giờ, bài được nộp tự động.
+			{count} câu · {PRACTICE.minutes} phút · đạt từ {pct(PRACTICE.passRatio)}. Đồng hồ chạy ngay khi bạn bấm bắt đầu. Hết giờ, bài được nộp tự động.
 		</p>
 		<p class="ccf-quiz-status" hidden></p>
 		<button type="button" class="ccf-btn ccf-btn-primary ccf-exam-start">Bắt đầu thi</button>
 	</div>
 	<div class="ccf-exam-bar" hidden>
-		<span class="ccf-exam-timer" role="timer" aria-label="Thời gian còn lại">120:00</span>
+		<span class="ccf-exam-timer" role="timer" aria-label="Thời gian còn lại">{PRACTICE.minutes}:00</span>
 		<span class="ccf-exam-count" aria-live="polite"></span>
 		<button type="button" class="ccf-btn ccf-btn-primary ccf-exam-submit">Nộp bài</button>
 	</div>

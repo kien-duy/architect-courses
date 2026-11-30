@@ -3,6 +3,9 @@ title: Giới thiệu khóa học
 description: Khóa học tiếng Việt, không chính thức, luyện thi Claude Certified Architect — Foundations.
 ---
 
+import ExamFacts from '../../../components/ExamFacts.astro';
+
+
 Đây là khóa học **không chính thức** giúp bạn chuẩn bị cho chứng chỉ **Claude Certified Architect — Foundations**. Khóa học không do Anthropic thực hiện hay bảo trợ.
 
 Kỳ thi kiểm tra khả năng ra quyết định đánh đổi khi xây dựng ứng dụng thực tế với Claude, xoay quanh bốn công nghệ: Claude Code, Claude Agent SDK, Claude API và Model Context Protocol (MCP).
@@ -13,24 +16,14 @@ Lập trình viên đã quen viết code nhưng mới dùng Claude API, Agent SD
 
 ## Đề thi gồm những gì
 
-| Thông số | Giá trị |
-|---|---|
-| Dạng câu hỏi | Trắc nghiệm, 1 đáp án đúng trong 4 |
-| Thang điểm | 100–1000, đạt từ **720** |
-| Trừ điểm khi sai | Không. Luôn trả lời mọi câu |
-| Tình huống | 4 trong 8 tình huống, chọn ngẫu nhiên |
+<ExamFacts
+	view="overview"
+	coverage={{ 1: '6 bài, lab, quiz', 2: '5 bài, lab, quiz', 3: '6 bài, lab, quiz', 4: '6 bài, lab, quiz', 5: '6 bài, lab, quiz' }}
+/>
 
-| Domain | Tỉ trọng | Trong khóa này |
-|---|---|---|
-| 1. Kiến trúc agent và điều phối | **27%** | 6 bài, lab, quiz |
-| 2. Thiết kế tool và tích hợp MCP | **18%** | 5 bài, lab, quiz |
-| 3. Cấu hình và quy trình Claude Code | **20%** | 6 bài, lab, quiz |
-| 4. Prompt engineering và structured output | **20%** | 6 bài, lab, quiz |
-| 5. Quản lý context và độ tin cậy | **15%** | 6 bài, lab, quiz |
+Cuối khóa có [đề thi thử tính giờ](./on-tap/thi-thu/), chia câu theo đúng tỉ trọng trên.
 
-Cuối khóa có [đề thi thử 60 câu tính giờ](./on-tap/thi-thu/), chia câu theo đúng tỉ trọng trên.
-
-Các số liệu về đề thi lấy theo hướng dẫn thi chính thức tại thời điểm viết. Hãy kiểm tra lại trên [trang đăng ký của Anthropic](https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request) trước khi thi.
+<ExamFacts view="verified" />
 
 ## Mỗi bài học gồm gì
 

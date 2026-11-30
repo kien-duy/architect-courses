@@ -26,3 +26,6 @@ public/docs-snapshot/
 # tasteskill: trạng thái gate và ảnh chụp kiểm tra
 .taste-skill/
 shots/
+
+# báo cáo so sánh tài liệu (scripts/docs-diff.py)
+docs-changes.md

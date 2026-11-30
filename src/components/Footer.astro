@@ -6,6 +6,7 @@ import { getCollection } from 'astro:content';
 import LessonEnd from './LessonEnd.astro';
 import Exam from './Exam.astro';
 import { COURSES, courseOf } from '../data/courses';
+import { DOMAINS, PRACTICE } from '../data/exam-info';
 
 const { entry } = Astro.locals.starlightRoute;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -40,7 +41,11 @@ const exam =
 				.sort()
 				.flatMap((k) => examFiles[k] as any[])
 		: null;
-const data = { base, current: entry.id, course: courseOf(entry.id), courses, items, quiz, exam, cards };
+// Thiết lập thi thử, đọc từ src/data/exam-info.json.
+const examConfig = exam
+	? { minutes: PRACTICE.minutes, passRatio: PRACTICE.passRatio, domains: Object.fromEntries(DOMAINS.map((d) => [d.n, d.name])) }
+	: null;
+const data = { base, current: entry.id, course: courseOf(entry.id), courses, items, quiz, exam, examConfig, cards };
 // "<" được thoát để nội dung câu hỏi không thể đóng thẻ script.
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 ---

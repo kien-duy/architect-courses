@@ -1,0 +1,41 @@
+{
+	"$comment": "Nguồn sự thật duy nhất cho thông số đề thi Claude Certified Architect — Foundations. Mọi trang trong site đọc số liệu từ đây. Khi đề thi thay đổi: sửa file này, cập nhật verifiedAt và sources, rồi `npm run build && npm run check`.",
+	"verifiedAt": "2026-11-30",
+	"verifiedHow": "Đối chiếu với các hướng dẫn luyện thi công khai dựa trên hướng dẫn thi chính thức. Hướng dẫn thi chính thức nằm sau trang đăng nhập của Anthropic Academy nên chưa đối chiếu trực tiếp.",
+	"officialGuide": {
+		"label": "trang đăng ký thi của Anthropic",
+		"url": "https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request"
+	},
+	"exam": {
+		"name": "Claude Certified Architect — Foundations",
+		"format": "Trắc nghiệm, 1 đáp án đúng trong 4",
+		"scaleMin": 100,
+		"scaleMax": 1000,
+		"passScore": 720,
+		"guessingPenalty": false,
+		"scenarios": "4 trong 8 tình huống, chọn ngẫu nhiên",
+		"questions": 60,
+		"minutes": 120
+	},
+	"domains": [
+		{ "n": 1, "name": "Kiến trúc agent và điều phối", "weight": 27 },
+		{ "n": 2, "name": "Thiết kế tool và tích hợp MCP", "weight": 18 },
+		{ "n": 3, "name": "Cấu hình và quy trình Claude Code", "weight": 20 },
+		{ "n": 4, "name": "Prompt engineering và structured output", "weight": 20 },
+		{ "n": 5, "name": "Quản lý context và độ tin cậy", "weight": 15 }
+	],
+	"unconfirmed": [
+		"Số câu (60) và thời gian (120 phút) chỉ được các nguồn cộng đồng nêu, chưa thấy trong tài liệu chính thức công khai.",
+		"Mã đề được viết khác nhau giữa các nguồn: CCA-F và CCAR-F.",
+		"Lệ phí thi theo một nguồn đã tăng từ 99 USD lên 125 USD từ 30/6/2026."
+	],
+	"sources": [
+		{ "label": "paullarionov/claude-certified-architect (ghi chép theo hướng dẫn thi chính thức)", "url": "https://github.com/paullarionov/claude-certified-architect" },
+		{ "label": "Educative: Claude Certified Architect Certification guide", "url": "https://www.educative.io/blog/claude-certified-architect-certification-guide" },
+		{ "label": "Whizlabs: CCA-F exam guide", "url": "https://www.whizlabs.com/blog/cca-f-exam-guide/" }
+	],
+	"practice": {
+		"$comment": "Thiết lập của đề thi thử trong khóa. Số câu lấy từ src/data/exam/*.json; ngưỡng đạt = passScore / scaleMax.",
+		"minutes": 120
+	}
+}

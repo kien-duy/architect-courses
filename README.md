@@ -47,6 +47,7 @@ src/content/docs/cca/            khóa Claude Certified Architect (Markdown)
 src/content/docs/system-design/  khóa System Design (sinh từ scripts/import-system-design.py)
 src/data/courses.ts              danh sách khóa; thư mục cấp một trong docs/ là id khóa
 src/data/exam/                   ngân hàng câu hỏi thi thử, mỗi domain một file JSON
+src/data/exam-info.json          thông số đề thi (domain, tỉ trọng, thang điểm…): nguồn sự thật duy nhất
 src/components/                  quiz, flashcard, đánh giá, thi thử, thanh trên cùng
 src/scripts/course.ts            tiến trình, quiz, checklist nổi, ngăn trượt, thi thử
 src/routeData.ts                 mỗi trang chỉ hiện sidebar của khóa mình
@@ -54,6 +55,7 @@ src/styles/                      tokens.css (bảng màu, bo góc chung), theme.
                                  course.css (quiz, checklist, flashcard), home.css (trang chủ)
 scripts/snapshot-docs.mjs        chụp tài liệu chính thức lúc build
 scripts/check-links.py           kiểm tra site đã build
+scripts/docs-diff.py             so bản chụp tài liệu mới với bản đang chạy, viết báo cáo thay đổi
 labs/                            thư mục lab chạy bằng Claude Code
 public/sd-images/                ảnh của khóa System Design
 public/assets/                   file của bộ kit tasteskill mà trang chủ dùng; chép nguyên, không sửa
@@ -94,6 +96,18 @@ Tạo thư mục mới trong `src/content/docs/`, thêm khóa vào `src/data/cou
 ## Bản chụp tài liệu chính thức
 
 Trình duyệt không cho nhúng trực tiếp các trang tài liệu của Anthropic (`X-Frame-Options`). Vì vậy `scripts/snapshot-docs.mjs` tải bản Markdown của các trang được dẫn trong bài lúc build và đưa vào `public/docs-snapshot/`. Thư mục này **không được commit**. Workflow build lại mỗi tuần để bản chụp không cũ quá 7 ngày. Mỗi ngăn trượt ghi ngày chụp và link về trang gốc.
+
+## Giữ khóa Claude luôn cập nhật
+
+**Tài liệu chính thức.** Mỗi lần workflow chạy (mỗi push và mỗi thứ Hai), `scripts/docs-diff.py` so bản chụp mới với bản đang chạy trên site. Có trang đổi nội dung hoặc không tải được nữa thì workflow mở một issue nhãn `docs-changed`, liệt kê phần khác biệt và các bài học dẫn tới trang đó. Đọc issue, sửa bài (cả câu hỏi quiz và `src/data/exam/`) nếu kiến thức đã đổi, rồi đóng issue.
+
+Chạy thử ở máy:
+
+```bash
+npm run snapshot && python3 scripts/docs-diff.py --prev https://kien-duy.github.io/architect-courses/docs-snapshot/
+```
+
+**Thông số đề thi.** Mọi con số về đề thi (domain, tỉ trọng, thang điểm, số câu, thời gian) nằm trong `src/data/exam-info.json`; trang giới thiệu khóa, trang thi thử, trang chủ và đồng hồ thi thử đều đọc từ đó. Khi Anthropic công bố hướng dẫn thi mới: sửa file này, cập nhật `verifiedAt`, `sources` và `unconfirmed`, rồi build. Nếu tỉ trọng domain đổi, cân lại số câu trong `src/data/exam/*.json` cho khớp.
 
 ## Nguồn và giấy phép
 

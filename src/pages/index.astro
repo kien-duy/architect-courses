@@ -7,6 +7,7 @@
 // flashcard của bài "API Gateway", output mẫu của lab 1.7.
 import fs from 'node:fs';
 import path from 'node:path';
+import { DOMAINS, PRACTICE } from '../data/exam-info';
 import '../styles/tokens.css';
 import '../styles/course.css';
 import '../styles/home.css';
@@ -30,18 +31,15 @@ try {
 	/* chưa có bản chụp: hình không ghi ngày */
 }
 
+const mock = `${PRACTICE.questions} câu`;
 const today = new Date().toISOString().slice(0, 10);
 const title = 'Khóa học Architect: hai khóa tự học cho lập trình viên';
 const description =
-	'Luyện thi Claude Certified Architect với 29 bài, 5 lab và đề thi thử 60 câu; học System Design với 38 bài và 307 flashcard. Miễn phí, tiếng Việt, không chính thức.';
+	`Luyện thi Claude Certified Architect với 29 bài, 5 lab và đề thi thử ${mock}; học System Design với 38 bài và 307 flashcard. Miễn phí, tiếng Việt, không chính thức.`;
 
-const domains = [
-	{ n: 1, name: 'Kiến trúc agent và điều phối', meta: '6 bài, 1 lab, 1 quiz', pct: 27 },
-	{ n: 2, name: 'Thiết kế tool và tích hợp MCP', meta: '5 bài, 1 lab, 1 quiz', pct: 18 },
-	{ n: 3, name: 'Cấu hình và quy trình Claude Code', meta: '6 bài, 1 lab, 1 quiz', pct: 20 },
-	{ n: 4, name: 'Prompt engineering và structured output', meta: '6 bài, 1 lab, 1 quiz', pct: 20 },
-	{ n: 5, name: 'Quản lý context và độ tin cậy', meta: '6 bài, 1 lab, 1 quiz', pct: 15 },
-];
+// Tên và tỉ trọng domain lấy từ src/data/exam-info.json.
+const coverage: Record<number, string> = { 1: '6 bài, 1 lab, 1 quiz', 2: '5 bài, 1 lab, 1 quiz', 3: '6 bài, 1 lab, 1 quiz', 4: '6 bài, 1 lab, 1 quiz', 5: '6 bài, 1 lab, 1 quiz' };
+const domains = DOMAINS.map((d) => ({ n: d.n, name: d.name, meta: coverage[d.n] ?? '', pct: d.weight }));
 ---
 
 <!doctype html>
@@ -182,7 +180,7 @@ const domains = [
 										</div>
 									</div>
 									<span class="t-card">Đề thi thử</span>
-									<span class="t-small muted">60 câu trong 120 phút, chấm theo domain</span>
+									<span class="t-small muted">{mock} trong {PRACTICE.minutes} phút, chấm theo domain</span>
 								</a>
 							</div>
 						</div>
@@ -208,7 +206,7 @@ const domains = [
 						<div class="hero__text span-5">
 							<h1 id="hero-h">Hai khóa tự học cho lập trình viên</h1>
 							<p class="hero__lead">
-								Luyện thi Claude Certified Architect qua 29 bài, 5 lab và đề thi thử 60 câu. Học System Design qua 38 bài và 307 flashcard. Miễn phí, bằng tiếng Việt.
+								Luyện thi Claude Certified Architect qua 29 bài, 5 lab và đề thi thử {mock}. Học System Design qua 38 bài và 307 flashcard. Miễn phí, bằng tiếng Việt.
 							</p>
 							<div class="btn-row">
 								<a class="btn btn--primary" href={cca}
@@ -365,7 +363,7 @@ const domains = [
 						<div class="span-5 section-head">
 							<h2 id="domain-h">Khóa học chia theo 5 domain của đề thi</h2>
 							<p>
-								Mỗi domain có bài học, một lab chạy bằng Claude Code và một bài quiz. Đề thi thử 60 câu trong 120 phút chấm điểm riêng cho từng domain.
+								Mỗi domain có bài học, một lab chạy bằng Claude Code và một bài quiz. Đề thi thử {mock} trong {PRACTICE.minutes} phút chấm điểm riêng cho từng domain.
 							</p>
 							<p><a class="link" href={exam}>Xem đề thi thử</a></p>
 						</div>

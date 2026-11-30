@@ -1160,3 +1160,26 @@
 .ccf-figure figcaption strong {
 	color: var(--sl-color-white);
 }
+
+/* ---------- nguồn thông tin đề thi ---------- */
+.ccf-verified {
+	margin-block: 1.25rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-inline-start: 3px solid var(--sl-color-text-accent);
+	border-radius: 0.5rem;
+	font-size: var(--sl-text-sm);
+}
+.ccf-verified p {
+	margin: 0;
+}
+.ccf-verified details {
+	margin-top: 0.5rem;
+}
+.ccf-verified summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.ccf-verified ul {
+	margin-block: 0.4rem;
+}

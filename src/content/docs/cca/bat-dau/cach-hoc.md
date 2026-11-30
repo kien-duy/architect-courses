@@ -26,7 +26,7 @@ Quiz cuối domain có 10 câu, đạt từ 70%. Lời giải hiện ngay sau kh
 
 ## Thi thử
 
-[Đề thi thử](../../on-tap/thi-thu/) có 60 câu, 120 phút, đồng hồ đếm ngược luôn hiện ở đầu bài. Thứ tự câu được xáo mỗi lần thi. Sau khi nộp, bạn thấy tỉ lệ đúng theo từng domain và lời giải từng câu. Tải lại trang giữa chừng không làm mất bài đang làm.
+[Đề thi thử](../../on-tap/thi-thu/) tính giờ theo thông số của đề thật, đồng hồ đếm ngược luôn hiện ở đầu bài. Thứ tự câu được xáo mỗi lần thi. Sau khi nộp, bạn thấy tỉ lệ đúng theo từng domain và lời giải từng câu. Tải lại trang giữa chừng không làm mất bài đang làm.
 
 ## Checklist nổi
 

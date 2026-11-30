@@ -17,7 +17,7 @@ Checklist nổi ở góc phải dưới nhóm bài theo đúng các ngày này v
 | 8–9 | Domain 4: tiêu chí rõ ràng, few-shot, JSON schema, validation, batch | Ép được output có cấu trúc và xử lý lỗi trích xuất |
 | 10–11 | Domain 5: context, escalation, lan truyền lỗi, nguồn gốc dữ liệu | Thiết kế được chiến lược context và chuyển giao cho con người |
 | 12 | Ôn tập theo ghi chú và các câu từng sai | Làm lại mọi quiz dưới 90% |
-| 13 | [Thi thử 60 câu](../../on-tap/thi-thu/), tính giờ | Biết domain yếu nhất |
+| 13 | [Thi thử](../../on-tap/thi-thu/) tính giờ | Biết domain yếu nhất |
 | 14 | Học lại domain yếu, thi thử lần hai | Ổn định từ 80% trở lên |
 
 ## Mẹo học

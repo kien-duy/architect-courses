@@ -20,9 +20,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -30,7 +33,26 @@ jobs:
       # `npm run build` chụp tài liệu rồi mới build. Trang tài liệu nào tải lỗi
       # chỉ làm ngăn trượt của trang đó hiện link gốc, không làm hỏng build.
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - run: npm run check
+
+      # So bản chụp mới với bản đang chạy trên site (chưa bị thay vì bước deploy
+      # chạy sau). Có trang đổi thì mở một issue liệt kê bài học cần xem lại.
+      - name: So sánh tài liệu chính thức với bản đang chạy
+        run: |
+          SITE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          python3 scripts/docs-diff.py --prev "${SITE}docs-snapshot/" --site "$SITE" --out docs-changes.md
+      - name: Mở issue khi tài liệu thay đổi
+        if: hashFiles('docs-changes.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create docs-changed --color FBCA04 --description "Tài liệu chính thức thay đổi, cần xem lại bài học" 2>/dev/null || true
+          gh issue create \
+            --title "Tài liệu chính thức thay đổi ($(date -u +%Y-%m-%d))" \
+            --label docs-changed \
+            --body-file docs-changes.md
+
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 

@@ -1,0 +1,37 @@
+---
+title: Thi thử
+description: Đề thi thử tính giờ, có điểm theo từng domain và lời giải từng câu.
+tableOfContents: false
+sidebar:
+  badge:
+    text: Thi thử
+    variant: danger
+lesson:
+  day: 13
+  kind: exam
+---
+
+import ExamFacts from '../../../../components/ExamFacts.astro';
+import { EXAM, PRACTICE, pct } from '../../../../data/exam-info';
+
+
+Đề thi thử gồm {PRACTICE.questions} câu tình huống, chia theo đúng tỉ trọng của đề thật.
+
+<ExamFacts view="mock" />
+
+## Cách thi
+
+- **Thời gian**: {PRACTICE.minutes} phút. Đồng hồ chạy ngay khi bạn bấm bắt đầu và luôn hiện ở đầu bài. Hết giờ, bài được nộp tự động.
+- **Thứ tự câu** được xáo lại mỗi lần thi.
+- **Không lộ đáp án trong lúc làm.** Lời giải cho từng phương án hiện sau khi nộp. Câu sai có nút “Học lại” mở đúng đoạn bài học.
+- **Câu bỏ trống tính là sai.** Đề thật không trừ điểm khi sai, nên đừng bỏ trống câu nào.
+- **Tải lại trang giữa chừng** không làm mất bài: câu trả lời và đồng hồ được khôi phục trên cùng trình duyệt.
+- **Đạt từ {pct(PRACTICE.passRatio)}**, tương ứng tỉ lệ của ngưỡng {EXAM.passScore} trên thang {EXAM.scaleMax}. Đây là ngưỡng luyện tập của khóa học; điểm đề thật được quy đổi theo cách riêng của Anthropic.
+
+Thời lượng và số câu ở đây là thiết lập luyện tập của khóa học.
+
+<ExamFacts view="verified" />
+
+## Sau khi thi
+
+Bảng kết quả cho biết tỉ lệ đúng theo từng domain và domain yếu nhất. Học lại domain đó, làm lại quiz của nó, rồi thi lần hai. Kết quả lần thi gần nhất nằm trong file “Lưu tiến trình học”.

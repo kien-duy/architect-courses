@@ -44,25 +44,21 @@ type PageData = {
 	cards: Card[];
 	quiz: Question[] | null;
 	exam: Question[] | null;
+	examConfig: { minutes: number; passRatio: number; domains: Record<number, string> } | null;
 };
 
 const APP = 'architect-courses';
 const KEY = 'ccf-progress-v1';
 const PASS_MODULE = 0.7;
-const PASS_EXAM = 0.72;
-const EXAM_MINUTES = 120;
 const EXAM_RUN_KEY = 'ccf-exam-run-v1';
-const DOMAINS: Record<number, string> = {
-	1: 'Kiến trúc agent và điều phối',
-	2: 'Thiết kế tool và tích hợp MCP',
-	3: 'Cấu hình và quy trình Claude Code',
-	4: 'Prompt engineering và structured output',
-	5: 'Quản lý context và độ tin cậy',
-};
 const DOC_HOSTS = ['platform.claude.com', 'code.claude.com', 'modelcontextprotocol.io'];
 const LETTERS = 'ABCDEFGH';
 
 const page: PageData = JSON.parse(document.getElementById('ccf-data')?.textContent ?? '{}');
+const PASS_EXAM = page.examConfig?.passRatio ?? 0.72;
+const EXAM_MINUTES = page.examConfig?.minutes ?? 120;
+// Thiết lập thi thử do Footer.astro nhúng vào từ src/data/exam-info.json.
+const DOMAINS: Record<number, string> = page.examConfig?.domains ?? {};
 const currentItem = page.items?.find((i) => i.id === page.current) ?? null;
 
 // ---------------------------------------------------------------- tiện ích
