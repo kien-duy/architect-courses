@@ -2,10 +2,12 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+const BASE = '/architect-courses';
+
 // Trang được host ở GitHub Pages của repo, nên cần `base`.
 export default defineConfig({
 	site: 'https://kien-duy.github.io',
-	base: '/architect-courses',
+	base: BASE,
 	integrations: [
 		starlight({
 			title: 'Khóa học Architect',
@@ -17,6 +19,12 @@ export default defineConfig({
 			customCss: ['./src/styles/theme.css', './src/styles/course.css'],
 			// Font của cả site (IBM Plex Sans + IBM Plex Mono, có đủ dấu tiếng Việt), display=swap.
 			head: [
+				// Thêm vào màn hình chính iPhone/Android như một web app, và mở lại đúng bài đang học (public/resume.js).
+				{ tag: 'link', attrs: { rel: 'manifest', href: `${BASE}/manifest.webmanifest` } },
+				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${BASE}/icons/apple-touch-icon.png` } },
+				{ tag: 'meta', attrs: { name: 'apple-mobile-web-app-capable', content: 'yes' } },
+				{ tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'Architect' } },
+				{ tag: 'script', attrs: { src: `${BASE}/resume.js`, 'data-base': BASE } },
 				{ tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
 				{ tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true } },
 				{

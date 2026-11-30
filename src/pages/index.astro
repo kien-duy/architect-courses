@@ -56,6 +56,11 @@ const domains = DOMAINS.map((d) => ({ n: d.n, name: d.name, meta: coverage[d.n] 
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
 		<meta name="theme-color" content="#0f1f10" />
+		<link rel="manifest" href={`${base}/manifest.webmanifest`} />
+		<link rel="apple-touch-icon" href={`${base}/icons/apple-touch-icon.png`} />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Architect" />
+		<script is:inline src={`${base}/resume.js`} data-base={base}></script>
 		<link rel="canonical" href={site} />
 		<meta name="site-kind" content="software" />
 		<meta name="page-type" content="software" />
