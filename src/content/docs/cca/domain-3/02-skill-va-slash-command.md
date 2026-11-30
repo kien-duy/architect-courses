@@ -123,7 +123,8 @@ Mọi trường đều không bắt buộc. Chỉ `description` là nên có. T�
 | `user-invocable` | `false`: ẩn khỏi menu `/`, chỉ Claude gọi |
 | `context` | `fork`: chạy skill trong một subagent |
 | `agent` | Loại subagent dùng khi có `context: fork` |
-| `model` | Model dùng trong lượt skill chạy |
+| `background` | Chỉ dùng với `context: fork`. `false`: chờ kết quả của subagent ngay trong lượt gọi skill |
+| `model` | Model cho lượt chạy khi bạn gọi bằng `/tên`. Claude tự gọi thì phiên giữ model đang dùng |
 | `paths` | Mẫu glob. Claude chỉ tự nạp skill khi làm việc với file khớp |
 
 :::caution[`allowed-tools` không phải danh sách giới hạn]
@@ -195,6 +196,7 @@ Những gì bạn đã học về subagent ở [bài 1.3](../../domain-1/03-coor
 
 - Subagent **không thấy lịch sử hội thoại** của bạn. Chỉ dẫn trong skill phải tự đủ.
 - Mọi lần đọc file và output trung gian ở lại trong subagent. Phiên chính chỉ nhận bản tóm tắt cuối.
+- Subagent này mặc định chạy nền: bạn làm việc tiếp, kết quả tới khi nó xong. Đặt `background: false` nếu muốn chờ kết quả ngay trong lượt gọi skill. Với `claude -p`, Claude Code luôn chờ.
 - `agent` nhận `Explore`, `Plan`, `general-purpose` hoặc một subagent tự định nghĩa trong `.claude/agents/`. Bỏ trống thì dùng `general-purpose`.
 
 Dùng `context: fork` khi skill sinh nhiều output (quét cả codebase, chạy toàn bộ test) hoặc khi bạn muốn một lượt làm việc không bị ảnh hưởng bởi những gì đã bàn. **Không** dùng cho skill chỉ chứa quy ước kiểu "hãy theo chuẩn API này": subagent nhận quy ước mà không có việc cụ thể, và trả về mà không làm gì.

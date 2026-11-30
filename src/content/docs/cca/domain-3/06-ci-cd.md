@@ -81,7 +81,7 @@ Vài cờ thường đi cùng `-p`:
 | `--append-system-prompt` | Thêm chỉ dẫn vào cuối system prompt mặc định |
 | `--continue`, `--resume` | Tiếp tục một phiên trước |
 
-Skill do người dùng gọi vẫn chạy trong chế độ này: đặt `/tên-skill` vào chuỗi prompt.
+Skill do người dùng gọi vẫn chạy trong chế độ này: đặt `/tên-skill` vào chuỗi prompt. Skill đến từ MCP server thì không dùng được với `-p`.
 
 ## Output có cấu trúc
 
@@ -162,7 +162,7 @@ Một lượt `claude -p` bình thường nạp cấu hình giống phiên tươ
 Viết những thứ này một lần trong CLAUDE.md thì cả lập trình viên trên máy lẫn job CI dùng chung một nguồn. Khi yêu cầu Claude sinh test trong CI, đưa thêm file test hiện có vào context để nó theo đúng phong cách và không viết trùng test đã có.
 
 :::note[Chế độ `--bare`]
-Tài liệu hiện hành giới thiệu thêm cờ `--bare` cho script: nó **bỏ qua** việc tự tìm hook, skill, plugin, MCP server và cả CLAUDE.md, để lượt chạy cho kết quả như nhau trên mọi máy. Bare mode cũng không dùng đăng nhập claude.ai mà cần `ANTHROPIC_API_KEY`. Khi dùng `--bare`, bạn tự truyền context cần thiết bằng `--append-system-prompt`, `--settings`, `--mcp-config`. Tài liệu luyện thi viết "CLAUDE.md cung cấp context cho Claude Code chạy trong CI"; điều đó đúng với `-p` không có `--bare` và với Claude Code GitHub Actions.
+Tài liệu hiện hành giới thiệu thêm cờ `--bare` cho script: nó **bỏ qua** việc tự tìm hook, skill, plugin, MCP server và cả CLAUDE.md, để lượt chạy cho kết quả như nhau trên mọi máy. Bare mode cũng không dùng đăng nhập claude.ai mà cần `ANTHROPIC_API_KEY`. Khi dùng `--bare`, bạn tự truyền context cần thiết bằng `--append-system-prompt`, `--settings`, `--mcp-config`. Riêng hook thì không chạy trong bare mode, kể cả hook truyền qua `--settings`, nên lượt chạy nào cần hook thì đừng dùng `--bare`. Tài liệu luyện thi viết "CLAUDE.md cung cấp context cho Claude Code chạy trong CI"; điều đó đúng với `-p` không có `--bare` và với Claude Code GitHub Actions.
 :::
 
 ## Reviewer độc lập và chạy lại sau commit mới

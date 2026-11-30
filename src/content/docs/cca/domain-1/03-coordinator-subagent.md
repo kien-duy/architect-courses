@@ -96,7 +96,7 @@ options = ClaudeAgentOptions(
 | `prompt` | Có | System prompt của subagent: vai trò và cách làm việc |
 | `tools` | Không | Danh sách tool được phép. Bỏ trống thì kế thừa mọi tool dành cho subagent |
 | `disallowedTools` | Không | Tool bị loại khỏi bộ tool của subagent |
-| `model` | Không | Model riêng cho subagent (`haiku`, `sonnet`, `opus`, `inherit` hoặc ID đầy đủ) |
+| `model` | Không | Model riêng cho subagent (`haiku`, `sonnet`, `opus`, `fable`, `inherit` hoặc ID đầy đủ) |
 | `maxTurns` | Không | Số turn tối đa của subagent |
 
 Hai điểm cần nhớ:
@@ -114,10 +114,12 @@ Coordinator tạo subagent bằng một tool có sẵn. Tài liệu hiện tại
 
 Đây là nguồn câu hỏi bẫy phổ biến nhất. Context của subagent **bắt đầu mới**, không có hội thoại của coordinator.
 
+Ngoại lệ duy nhất là **fork**: một subagent sao chép toàn bộ hội thoại hiện tại thay vì bắt đầu mới. Từ Claude Code v2.1.302, Claude có thể tự tạo fork (Agent tool với `subagent_type: "fork"`) mà không cần cấu hình gì; muốn chặn thì thêm luật deny `Agent(fork)`. Fork subagent khác với fork session ở bài 1.6. Mọi subagent bạn tự định nghĩa đều theo quy tắc context mới dưới đây.
+
 | Subagent nhận | Subagent không nhận |
 |---|---|
 | System prompt riêng (`AgentDefinition.prompt`) và prompt của lời gọi Agent tool | Lịch sử hội thoại và kết quả tool của coordinator |
-| CLAUDE.md của dự án | System prompt của coordinator |
+| CLAUDE.md của dự án (trừ khi subagent đặt `omitClaudeMd`, có ở TypeScript SDK và subagent khai báo bằng file, chưa có ở Python SDK) | System prompt của coordinator |
 | Định nghĩa tool (kế thừa hoặc tập con trong `tools`) | Nội dung skill đã nạp sẵn, trừ khi liệt kê trong `skills` |
 
 Hệ quả: **thứ duy nhất bạn truyền từ coordinator sang subagent là chuỗi prompt của lời gọi Agent tool.** Mọi thứ subagent cần biết phải nằm trong đó: đường dẫn file, thông báo lỗi, quyết định đã chốt, tiêu chí đầu ra.
@@ -135,6 +137,8 @@ Chiều ngược lại cũng có giới hạn: coordinator chỉ nhận **messag
 
 Để các subagent chạy đồng thời, coordinator phải phát **nhiều lời gọi Agent tool trong cùng một phản hồi**. Nếu coordinator gọi một subagent, chờ kết quả, rồi mới gọi cái tiếp theo ở turn sau, các việc chạy tuần tự.
 
+Mặc định, subagent được tạo sẽ chạy nền: kết quả của Agent tool là `status: "async_launched"` và báo cáo của subagent về ở một turn sau. Điểm cần nhớ vẫn vậy: coordinator chỉ đợi kết quả của việc trước khi việc sau thật sự cần nó. Đặt `background` trong `AgentDefinition` nếu muốn một subagent luôn chạy nền.
+
 Điều kiện để song song hóa là các việc con **độc lập**: việc này không cần kết quả của việc kia. Việc có phụ thuộc thì phải chạy nối tiếp và coordinator chuyển kết quả của bước trước vào prompt của bước sau.
 
 ## Giới hạn cây subagent
@@ -143,8 +147,8 @@ Model tự quyết định tạo bao nhiêu subagent, và subagent có thể t�
 
 | Giới hạn | Cấu hình | Khi chạm giới hạn |
 |---|---|---|
-| Độ sâu | Biến môi trường `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | Subagent ở tầng cuối không tạo thêm được, tự làm việc được giao |
-| Số chạy đồng thời | Biến môi trường `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Từ chối tạo thêm cho tới khi số đang chạy giảm |
+| Độ sâu (mặc định 3 tầng dưới phiên chính) | Biến môi trường `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | Subagent ở tầng cuối không tạo thêm được, tự làm việc được giao |
+| Số chạy đồng thời (mặc định 20) | Biến môi trường `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Từ chối tạo thêm cho tới khi số đang chạy giảm |
 | Chi phí | `max_budget_usd` | Từ chối tạo thêm, dừng subagent nền, kết thúc với `error_max_budget_usd` |
 
 Tài liệu gốc: [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents), [Create custom subagents](https://code.claude.com/docs/en/sub-agents).

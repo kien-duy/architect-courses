@@ -90,7 +90,7 @@
       { "text": "Delegate the log analysis to a subagent that returns a concise summary", "why": "Các lần đọc file ở lại trong context của subagent. Coordinator chỉ nhận báo cáo cuối, nên context của nó không phình ra." },
       { "text": "Raise `max_turns` so the coordinator has more room", "why": "Thêm turn không tạo thêm chỗ trong context window." },
       { "text": "Ask the coordinator to read the files faster by using parallel `Read` calls", "why": "Đọc song song nhanh hơn nhưng toàn bộ nội dung vẫn rơi vào context của coordinator." },
-      { "text": "Fork the session before each file is read", "why": "Fork sao chép lịch sử hiện có, không làm giảm lượng nội dung phải giữ." }
+      { "text": "Fork the session (`fork_session=True`) before each file is read", "why": "Fork session tạo phiên mới mang bản sao lịch sử hiện có. Phiên nào đọc file thì nội dung file vẫn rơi vào context của phiên đó, nên không giảm lượng nội dung phải giữ." }
     ],
     "answer": 0,
     "keyword": "output trung gian lớn → **subagent**, chỉ nhận tóm tắt",
@@ -183,7 +183,7 @@
   },
   {
     "domain": 1,
-    "q": "A security hook callback occasionally throws an exception because of a network timeout. The team discovers that tool calls go through whenever that happens. What explains this, and what is the fix?",
+    "q": "A security hook callback occasionally throws an exception when the policy service it calls is unreachable. The team discovers that tool calls go through whenever that happens. What explains this, and what is the fix?",
     "options": [
       { "text": "By default a failing callback lets the action proceed; set the matcher's failure behavior to block", "why": "Mặc định, callback ném lỗi thì hành động vẫn tiếp tục. Với hook bảo vệ, đặt `on_failure=\"block\"` trên matcher để lỗi của hook cũng chặn lời gọi." },
       { "text": "Hooks only run on the first tool call of a session; register the hook again every turn", "why": "Hook chạy cho mọi sự kiện khớp trong suốt phiên." },

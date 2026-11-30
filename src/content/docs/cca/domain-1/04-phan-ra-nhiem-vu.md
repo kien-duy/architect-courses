@@ -89,7 +89,7 @@ Mỗi lượt có một mục tiêu rõ, nên chất lượng đều hơn. Kỹ 
 
 Nhiều agent không miễn phí. Mỗi subagent là thêm lời gọi model, thêm chi phí, và thêm một chỗ có thể mất thông tin khi tóm tắt.
 
-Dùng một agent khi việc nhỏ, các bước phụ thuộc chặt vào nhau, hoặc cần giữ toàn bộ chi tiết trong một context. Dùng subagent khi có việc con độc lập chạy song song được, khi một việc con sinh ra rất nhiều output trung gian không cần giữ, hoặc khi cần bộ tool và chỉ dẫn khác hẳn.
+Dùng một agent khi việc nhỏ, các bước phụ thuộc chặt vào nhau, cần giữ toàn bộ chi tiết trong một context, hoặc cần phản hồi nhanh: subagent (trừ fork) bắt đầu với context mới nên phải mất thời gian thu thập lại thông tin. Dùng subagent khi có việc con độc lập chạy song song được, khi một việc con sinh ra rất nhiều output trung gian không cần giữ, hoặc khi cần bộ tool và chỉ dẫn khác hẳn.
 
 Tài liệu gốc: [Choose between subagents and main conversation](https://code.claude.com/docs/en/sub-agents#choose-between-subagents-and-main-conversation).
 

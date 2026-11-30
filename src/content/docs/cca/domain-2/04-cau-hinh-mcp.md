@@ -171,10 +171,10 @@ Giá trị lớn nhất của resource là làm **danh mục nội dung**. Thi�
 
 Trong Claude Code:
 
-- Gõ `@` để thấy resource của các server đang kết nối, và tham chiếu bằng `@server:protocol://đường/dẫn`, ví dụ `@warehouse:schema://orders`. Nội dung được đính kèm vào prompt.
+- Gõ `@` để thấy resource của các server đang kết nối, và tham chiếu bằng `@server:protocol://đường/dẫn`, ví dụ `@warehouse:schema://orders`. Nội dung được đính kèm vào prompt. Với `claude -p`, cách tham chiếu này không có tác dụng: `@...` chỉ là text thường.
 - Model cũng tự liệt kê và đọc resource được qua hai tool có sẵn `ListMcpResourcesTool` và `ReadMcpResourceTool`.
 
-**Prompt** của MCP là mẫu chỉ dẫn do server cung cấp và do **người dùng** chủ động gọi. Trong Claude Code chúng xuất hiện như lệnh, dạng `/mcp__<server>__<prompt>`, có thể kèm tham số.
+**Prompt** của MCP là mẫu chỉ dẫn do server cung cấp và do **người dùng** chủ động gọi. Trong Claude Code chúng xuất hiện như lệnh: menu `/` liệt kê dạng `/<server>:<prompt> (MCP)`, và gõ `/mcp__<server>__<prompt>` cũng chạy được, có thể kèm tham số.
 
 Phân biệt ba loại bằng câu hỏi "ai kích hoạt": model gọi tool, ứng dụng hoặc người dùng đưa resource vào ngữ cảnh, người dùng gọi prompt.
 

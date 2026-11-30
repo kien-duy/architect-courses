@@ -96,7 +96,7 @@ Ba điều nên có trong một bộ tiêu chí review:
 
 Lý do đi kèm giúp model suy rộng đúng hướng. "Không dùng dấu ba chấm" là một luật trơ trọi. "Câu trả lời sẽ được đọc bằng máy đọc văn bản, nên không dùng dấu ba chấm vì máy không đọc được" cho model biết mục đích, và nó tự tránh thêm những ký hiệu khó đọc khác.
 
-Dịch vụ Code Review của Claude Code áp dụng đúng ý này: nhóm phát triển ghi vào file `REVIEW.md` những gì cần báo, ở mức nào, và những gì bỏ qua. Mặc định dịch vụ tập trung vào lỗi làm hỏng production, không báo sở thích định dạng.
+Dịch vụ Code Review của Claude Code áp dụng đúng ý này: nhóm phát triển ghi vào file `REVIEW.md` những gì cần báo, ở mức nào, và những gì bỏ qua. Mặc định dịch vụ tập trung vào tính đúng: lỗi làm hỏng production. Muốn bỏ hẳn một loại nhận xét, ví dụ định dạng mà CI đã kiểm tra, bạn ghi nó vào danh sách bỏ qua trong `REVIEW.md`.
 
 ## False positive và niềm tin
 

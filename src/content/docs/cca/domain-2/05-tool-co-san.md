@@ -138,7 +138,7 @@ Hướng dẫn thi nêu phương án dự phòng "Read rồi Write" cho trườn
 
 `Bash` chạy lệnh shell: `git`, trình quản lý gói, chạy test, build, script của dự án. Mỗi lệnh chạy trong một tiến trình riêng:
 
-- Thư mục làm việc sau `cd` được giữ cho lệnh sau, miễn là còn nằm trong thư mục dự án.
+- Thư mục làm việc sau `cd` được giữ cho lệnh sau, nhưng chỉ ở phiên chính, khi lệnh chạy thành công và kết thúc bên trong thư mục dự án hoặc thư mục làm việc bổ sung. Subagent không bao giờ giữ `cd`.
 - Biến môi trường **không** được giữ. `export` ở lệnh này không có hiệu lực ở lệnh sau.
 
 Nguyên tắc chọn: **có tool chuyên dụng thì dùng tool chuyên dụng**. Đọc file bằng `Read` thay vì `cat`, sửa bằng `Edit` thay vì `sed`. Tool chuyên dụng cho kết quả có cấu trúc, đi qua đúng luật permission của từng loại thao tác, và dễ kiểm soát bằng hook hơn một chuỗi lệnh tùy ý. Dùng `Bash` cho những việc không tool nào khác làm được: chạy test, xem lịch sử git, cài phụ thuộc.

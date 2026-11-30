@@ -164,6 +164,8 @@ Vì thứ tự hoàn thành không xác định, mỗi hook phải tự hoạt �
 
 Mặc định, nếu callback ném lỗi thì hành động **vẫn tiếp tục**. Một hook bảo vệ bị crash sẽ để lọt lời gọi. Với hook bảo vệ, đặt `on_failure="block"` trên matcher để lỗi của hook cũng chặn lời gọi.
 
+Quá thời gian (`timeout`) là trường hợp khác với ném lỗi. Khi một callback `PreToolUse` không trả lời kịp, Claude Code hủy callback và **chặn** lời gọi tool, kể cả khi không đặt `on_failure`. Với `PostToolUse`, kết quả tool được giữ nguyên và lượt chạy tiếp tục.
+
 ## Hook trong Claude Code
 
 Claude Code dùng cùng các sự kiện đó, nhưng hook là lệnh shell khai báo trong `.claude/settings.json`. Lệnh nhận JSON qua stdin; **thoát với mã 2 nghĩa là chặn**, và nội dung stderr được gửi cho model làm lý do.

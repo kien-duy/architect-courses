@@ -10,7 +10,7 @@ quiz:
       - text: "The assistant text contains a phrase such as 'Task complete'"
         why: "Đây là phân tích ngôn ngữ tự nhiên để đoán trạng thái. Model có thể diễn đạt khác đi, hoặc viết câu đó khi vẫn còn gọi tool."
       - text: "The response `stop_reason` is `tool_use`"
-        why: "Đúng. `tool_use` nghĩa là model đang chờ kết quả tool, nên phải chạy tool rồi gọi lại. Giá trị khác nghĩa là lượt này không còn yêu cầu tool nào."
+        why: "Đúng. `tool_use` nghĩa là model đang chờ kết quả tool, nên phải chạy tool rồi gọi lại. Giá trị khác nghĩa là không còn tool nào chờ code của bạn chạy."
       - text: "The iteration counter is still below a fixed limit of 10"
         why: "Giới hạn số vòng là lưới an toàn, không phải điều kiện dừng chính. Dùng nó làm điều kiện chính sẽ cắt ngang tác vụ dài hoặc chạy thừa vòng."
       - text: "The response contains at least one text block"
@@ -59,11 +59,13 @@ Mỗi phản hồi của Messages API có trường `stop_reason` cho biết vì
 | `end_turn` | Model đã nói xong lượt của mình | Dừng, trả kết quả cho người dùng |
 | `max_tokens` | Chạm giới hạn `max_tokens`, output bị cắt | Không coi là xong. Tăng giới hạn hoặc cho model viết tiếp |
 | `stop_sequence` | Gặp một chuỗi dừng bạn khai báo | Xử lý theo mục đích của chuỗi dừng đó |
-| `pause_turn` | Lượt chạy dài bị tạm ngưng (thường gặp với server tool) | Gửi lại hội thoại để model chạy tiếp |
-| `refusal` | Model từ chối yêu cầu | Dừng, xử lý như một trường hợp từ chối |
-| `model_context_window_exceeded` | Hết context window | Dừng, cần rút gọn context |
+| `pause_turn` | Vòng lặp server tool (như web search) phía API chạm giới hạn số vòng, mặc định 10 | Thêm nguyên phản hồi vào lịch sử làm message `assistant`, gửi lại để model chạy tiếp |
+| `refusal` | Model từ chối yêu cầu | Không dùng phản hồi. Đọc `stop_details` để biết lý do, có thể thử lại trên model dự phòng (fallback) |
+| `model_context_window_exceeded` | Output chạm giới hạn context window của model | Coi output là bị cắt, giống `max_tokens` |
 
 Với câu hỏi về vòng lặp, quy tắc cần nhớ rất ngắn: **`tool_use` thì tiếp tục, `end_turn` thì dừng**.
+
+Nếu agent dùng server tool, `pause_turn` cũng nghĩa là chưa xong và phải gửi lại. Vòng lặp tối thiểu ở phần sau không dùng server tool nên bỏ qua trường hợp này. Còn khi model tự gọi một tool do code của bạn chạy, `stop_reason` luôn là `tool_use`, không bao giờ là `pause_turn`.
 
 Tài liệu gốc: [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
 
@@ -111,6 +113,8 @@ Ba điều dễ bị hỏi:
 - Kết quả tool nằm trong message **`user`**, dưới dạng khối `tool_result`. Không có role riêng cho tool.
 - Mỗi `tool_result` mang **`tool_use_id`** trùng với `id` của khối `tool_use` tương ứng. Một lượt có thể có nhiều lời gọi tool, và mọi kết quả của lượt đó đi chung trong một message.
 - Phải lưu message `assistant` có khối `tool_use` vào lịch sử **trước** khi gửi `tool_result`. Thiếu nó, request tiếp theo không hợp lệ.
+
+Một phản hồi `tool_use` có thể vừa có lời gọi tool của bạn vừa có một khối `server_tool_use` chưa có kết quả. Chỉ trả `tool_result` cho các khối `tool_use` của bạn, giữ nguyên `tools` như request trước; API sẽ tự chạy server tool đang chờ. Vòng lặp ở trên đã lọc theo `block.type == "tool_use"` nên xử lý đúng trường hợp này.
 
 Tài liệu gốc: [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview).
 

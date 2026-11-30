@@ -187,7 +187,7 @@
     "options": [
       {
         "text": "`claude --permission-mode plan`",
-        "why": "Plan mode cho Claude đọc, khảo sát và viết kế hoạch, và không sửa mã nguồn cho tới khi kế hoạch được duyệt. Cũng vào được bằng `Shift+Tab` hoặc `/plan`."
+        "why": "Plan mode cho Claude đọc, khảo sát và viết kế hoạch, và không sửa mã nguồn cho tới khi kế hoạch được duyệt, miễn là phiên không bật sẵn `bypassPermissions` trong vòng `Shift+Tab`. Cũng vào được bằng `Shift+Tab` hoặc `/plan`."
       },
       {
         "text": "`claude --permission-mode acceptEdits`",

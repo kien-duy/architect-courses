@@ -45,13 +45,15 @@ Plan mode là một trong các **permission mode** của Claude Code. Trong mode
 - Claude viết ra một kế hoạch: sẽ sửa file nào, theo thứ tự nào, vì sao.
 - Claude **không sửa mã nguồn** cho tới khi bạn duyệt kế hoạch.
 
+Có một ngoại lệ: trong phiên terminal tương tác mà `bypassPermissions` đã nằm trong vòng `Shift+Tab` (ví dụ khởi động với `--allow-dangerously-skip-permissions`), phần lớn lệnh và lần sửa trong plan mode có thể chạy mà không hỏi, trước cả khi kế hoạch được duyệt. Muốn chắc chắn không file nào bị sửa lúc khảo sát thì đừng bật `bypassPermissions` cho phiên đó.
+
 So với các mode khác:
 
 | Mode | Chạy không cần hỏi | Hợp với |
 |---|---|---|
 | `default` (Manual) | Chỉ đọc | Việc nhạy cảm, muốn duyệt từng hành động |
 | `acceptEdits` | Đọc, sửa file, lệnh file thông dụng | Lặp nhanh trên code bạn đang theo dõi |
-| `plan` | Đọc và khảo sát | Tìm hiểu codebase trước khi thay đổi |
+| `plan` | Đọc, cộng lệnh shell được bộ phân loại duyệt khi phiên có auto mode | Tìm hiểu codebase trước khi thay đổi |
 | `auto` | Mọi thứ, có bộ phân loại kiểm tra nền | Việc dài, giảm số lần bị hỏi |
 | `dontAsk` | Chỉ tool đã được duyệt sẵn, còn lại bị từ chối | CI và script cần khóa chặt |
 | `bypassPermissions` | Mọi thứ | Chỉ trong container hoặc VM cô lập |
@@ -116,7 +118,7 @@ Claude Code có sẵn subagent **Explore** cho việc này:
 | Tool | Chỉ đọc. Không ghi, không sửa file |
 | Context | Riêng. File nó đọc không vào hội thoại chính |
 | Trả về | Một bản tóm tắt phát hiện |
-| Khởi động | Không nạp CLAUDE.md của bạn, để nhẹ và nhanh |
+| Khởi động | Không nạp CLAUDE.md của bạn, để nhẹ và nhanh. CLAUDE.md thư mục con và rule có `paths` vẫn nạp khi nó đọc file ở đó |
 
 Claude tự giao việc cho Explore khi cần tìm hiểu code mà không sửa. Bạn cũng có thể yêu cầu rõ:
 
